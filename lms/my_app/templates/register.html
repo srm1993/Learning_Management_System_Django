@@ -1,0 +1,192 @@
+
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f4f6fb;
+}
+
+/* Layout */
+.register-page{
+    display:flex;
+    height:90vh;
+}
+
+/* LEFT DESIGN PANEL */
+.register-left{
+    width:50%;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+}
+
+.register-left h1{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.register-left p{
+    width:70%;
+    line-height:1.6;
+}
+
+/* RIGHT FORM */
+.register-right{
+    width:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Card */
+.register-container{
+    width:380px;
+}
+
+/* Form */
+.input-group{
+    position:relative;
+    margin-bottom:18px;
+}
+
+.input-group i{
+    position:absolute;
+    left:12px;
+    top:13px;
+    color:#667eea;
+}
+
+.input-group input,
+.input-group select{
+    width:100%;
+    padding:12px 12px 12px 40px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    outline:none;
+    transition:0.3s;
+}
+
+.input-group input:focus,
+.input-group select:focus{
+    border-color:#667eea;
+    box-shadow:0 0 6px rgba(102,126,234,0.4);
+}
+
+/* Button */
+.register-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.register-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Message */
+.message{
+    color:red;
+    margin-bottom:10px;
+}
+
+/* Link */
+.extra{
+    text-align:center;
+    margin-top:15px;
+}
+
+.extra a{
+    color:#667eea;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+</style>
+
+<div class="register-page">
+
+<!-- LEFT SIDE -->
+<div class="register-left">
+    <i class="fas fa-user-graduate" style="font-size:60px;"></i>
+    <h1>Join LMS Learning</h1>
+    <p>
+        Create your account and start learning with our smart learning
+        management system.
+    </p>
+</div>
+
+<!-- RIGHT SIDE FORM -->
+<div class="register-right">
+
+<div class="register-container">
+
+<h2>Create Account</h2>
+
+{% if output %}
+<p class="message">{{output}}</p>
+{% endif %}
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="input-group">
+<i class="fas fa-user"></i>
+<input type="text" name="name" placeholder="Full Name" required>
+</div>
+
+<div class="input-group">
+<i class="fas fa-envelope"></i>
+<input type="email" name="email" placeholder="Email Address" required>
+</div>
+
+<div class="input-group">
+<i class="fas fa-phone"></i>
+<input type="text" name="mobile" placeholder="Mobile Number" required>
+</div>
+
+<div class="input-group">
+<i class="fas fa-lock"></i>
+<input type="password" name="password" placeholder="Password" required>
+</div>
+
+<div class="input-group">
+<i class="fas fa-user-tag"></i>
+<select name="role_name" required>
+<option value="" hidden>Select Role</option>
+<option value="student">Student</option>
+<option value="teacher">Teacher</option>
+<option value="admin">Admin</option>
+</select>
+</div>
+
+<input type="submit" value="Register Now" class="register-btn">
+
+</form>
+
+<div class="extra">
+Already have an account?
+<a href="/">Login</a>
+</div>
+
+</div>
+
+</div>
+
+</div>
+

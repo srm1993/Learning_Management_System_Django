@@ -1,0 +1,120 @@
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+
+/* Reset */
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+}
+
+/* Navbar */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    padding:12px 30px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+/* LMS Logo */
+.logo{
+    display:flex;
+    align-items:center;
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.logo i{
+    margin-right:8px;
+    font-size:24px;
+}
+
+/* Nav Links */
+.nav-links{
+    display:flex;
+    align-items:center;
+}
+
+/* Links Style */
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    font-size:15px;
+    font-weight:bold;
+    margin-left:15px;
+    padding:8px 14px;
+    border-radius:25px;
+    transition:0.3s;
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+/* Hover */
+.nav-links a:hover{
+    background:white;
+    color:#4facfe;
+    transform:translateY(-2px);
+}
+
+/* Logout Special */
+.logout{
+    background:rgba(255,255,255,0.25);
+}
+
+.logout:hover{
+    background:#ff4d4d;
+    color:white;
+}
+
+</style>
+
+
+<header class="navbar">
+
+<!-- LEFT SIDE LMS LOGO -->
+<div class="logo">
+    <i class="fas fa-graduation-cap"></i> LMS Teacher
+</div>
+
+<!-- RIGHT SIDE NAV ITEMS -->
+<div class="nav-links">
+
+<a href="/teacherhome">
+<i class="fas fa-house"></i> Home
+</a>
+
+<a href="/viewTeacherProfile">
+<i class="fas fa-user"></i> Profile
+</a>
+
+<a href="/assign_student">
+<i class="fas fa-user-check"></i> Assign
+</a>
+
+<a href="/uploadVideo">
+<i class="fas fa-video"></i> Upload Video
+</a>
+
+<a href="/allVideos">
+<i class="fas fa-play-circle"></i> All Videos
+</a>
+
+<a href="/teacherChangePassword">
+<i class="fas fa-key"></i> Password
+</a>
+
+<a href="/logout" class="logout">
+<i class="fas fa-right-from-bracket"></i> Logout
+</a>
+
+</div>
+
+</header>

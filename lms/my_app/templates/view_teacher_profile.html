@@ -1,0 +1,90 @@
+{% extends "teacherlayout/base.html" %}
+{% block 'content' %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .profile-container {
+        width: 400px;
+        margin: 80px auto;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    .avatar {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: #667eea;
+        color: white;
+        font-size: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 15px;
+    }
+
+    h2 {
+        margin-bottom: 10px;
+    }
+
+    .info {
+        text-align: left;
+        margin-top: 20px;
+    }
+
+    .info p {
+        margin: 8px 0;
+        padding: 10px;
+        background: #f7f7f7;
+        border-radius: 8px;
+    }
+
+    .btn {
+        margin-top: 20px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        background: #667eea;
+        color: white;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn:hover {
+        background: #5a67d8;
+    }
+</style>
+
+<div class="profile-container">
+    <div class="card">
+
+        <div class="avatar">
+            {{ user.name|slice:":1" }}
+        </div>
+
+        <h2>{{ user.name }}</h2>
+
+        <div class="info">
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Mobile:</strong> {{ user.mobile }}</p>
+            <p><strong>Role:</strong> {{ user.role_name}}</p>
+            <p><strong>Status:</strong> {{ user.status }}</p>
+        </div>
+
+        <a href="#" class="btn">Edit Profile</a>
+
+    </div>
+</div>
+
+{% endblock %}

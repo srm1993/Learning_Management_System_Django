@@ -1,0 +1,118 @@
+{% extends 'teacherlayout/base.html' %}
+{% block 'content' %}
+
+<style>
+    body {
+        background: #f4f6fb;
+    }
+
+    /* GRID */
+    .video-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 22px;
+        padding: 25px;
+    }
+
+    /* CARD */
+    .video-card {
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .video-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+
+    /* VIDEO */
+    .video-card video {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        background: black;
+    }
+
+    /* INFO SECTION */
+    .video-info {
+        padding: 12px 14px;
+    }
+
+    .video-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #222;
+        margin-bottom: 6px;
+    }
+
+    .meta {
+        font-size: 13px;
+        color: #666;
+        margin: 3px 0;
+    }
+
+    /* BUTTON */
+    .delete-btn {
+        display: block;
+        margin: 12px;
+        padding: 9px;
+        text-align: center;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #ff4d4d, #d60000);
+        color: white;
+        font-weight: 500;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .delete-btn:hover {
+        background: linear-gradient(135deg, #d60000, #a80000);
+        transform: scale(1.03);
+    }
+
+    /* EMPTY STATE */
+    .empty {
+        text-align: center;
+        padding: 50px;
+        color: #777;
+        font-size: 18px;
+    }
+</style>
+
+{% if videos %}
+<div class="video-container">
+
+    {% for video in videos %}
+    <div class="video-card">
+
+        <!-- VIDEO FIRST -->
+        <video controls>
+            <source src="{{ video.video_file.url }}" type="video/mp4">
+        </video>
+
+        <!-- INFO SECOND -->
+        <div class="video-info">
+            <div class="video-title">{{ video.title }}</div>
+            <div class="meta">Branch: {{ video.branch.branchName }}</div>
+            <div class="meta">Semester: {{ video.semester.semesterName }}</div>
+        </div>
+
+        <!-- BUTTON LAST -->
+        <a href="/deleteVideo/{{video.id}}" class="delete-btn">
+            Delete Video
+        </a>
+
+    </div>
+    {% endfor %}
+
+</div>
+{% else %}
+<div class="empty">
+    🎬 No videos uploaded yet
+</div>
+{% endif %}
+
+{% endblock %}

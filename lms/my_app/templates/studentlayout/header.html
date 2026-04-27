@@ -1,0 +1,90 @@
+<style>
+
+/* Reset */
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+}
+
+/* Navbar */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    padding:15px 30px;
+    box-shadow:0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* LMS Logo */
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:white;
+    display:flex;
+    align-items:center;
+}
+
+.logo i{
+    margin-right:8px;
+    font-size:24px;
+}
+
+/* Menu */
+.nav-links{
+    display:flex;
+    align-items:center;
+}
+
+/* Links */
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    font-size:15px;
+    font-weight:bold;
+    margin-left:18px;
+    padding:8px 16px;
+    border-radius:20px;
+    transition:0.3s;
+    display:flex;
+    align-items:center;
+}
+
+/* Icons */
+.nav-links a i{
+    margin-right:6px;
+}
+
+/* Hover Effect */
+.nav-links a:hover{
+    background:white;
+    color:#4facfe;
+}
+
+</style>
+
+<!-- FontAwesome Icons -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<header class="navbar">
+
+    <!-- LMS Logo Left -->
+    <div class="logo">
+        <i class="fas fa-graduation-cap"></i> LMS Student
+    </div>
+
+    <!-- Nav Items Right -->
+    <div class="nav-links">
+        <a href="/studenthome"><i class="fas fa-home"></i> Home</a>
+
+        <a href="/viewProfile"><i class="fas fa-user"></i> Profile</a>
+
+        <a href="/viewVideos"><i class="fas fa-video"></i> Videos</a>
+
+        <a href="/changePassword"><i class="fas fa-key"></i> Password</a>
+
+        <a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+
+</header>

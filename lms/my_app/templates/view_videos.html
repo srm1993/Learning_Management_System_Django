@@ -1,0 +1,91 @@
+{% extends "studentlayout/base.html" %}
+{% block 'content' %}
+
+<style>
+    body {
+        background: linear-gradient(120deg, #89f7fe, #66a6ff);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .container {
+        width: 90%;
+        margin: 40px auto;
+    }
+
+    .filter-box {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+    }
+
+    select, button {
+        padding: 10px;
+        margin: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        background: #667eea;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    .video-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .video-card {
+        background: white;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    video {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    .title {
+        font-weight: bold;
+        margin-top: 10px;
+    }
+    .error-box {
+        width: 60%;
+        margin: 20px auto;
+        padding: 15px;
+        background: #ffe0e0;
+        color: #d8000c;
+        border-radius: 10px;
+        text-align: center;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container">
+    {% if error %}
+        <div class="error-box">{{ error }}</div>
+    {% endif %}
+    {% if videos %}
+    <div class="video-grid">
+        {% for v in videos %}
+        <div class="video-card">
+            <video controls>
+                <source src="{{ v.video_file.url }}" type="video/mp4">
+            </video>
+            <div class="title">{{ v.title }}</div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No videos Found</p>
+    {% endif %}
+</div>
+
+{% endblock %}

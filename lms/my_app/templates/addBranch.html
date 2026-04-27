@@ -1,0 +1,169 @@
+{% extends 'adminlayout/base.html' %}
+{% block 'content' %}
+
+<style>
+    body {
+        background: #f4f7ff;
+        font-family: Arial, sans-serif;
+    }
+
+    .container {
+        width: 90%;
+        margin: 40px auto;
+    }
+
+    /* FORM */
+
+    .form-container {
+        width: 400px;
+        margin: auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        text-align: center;
+    }
+
+    .form-title {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    input[type="text"] {
+        width: 90%;
+        padding: 12px;
+        margin: 10px 0;
+        border: 2px solid #e6e6e6;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    input[type="text"]:focus {
+        border-color: #2575fc;
+        box-shadow: 0 0 8px rgba(37,117,252,0.2);
+    }
+
+    input[type="submit"] {
+        width: 95%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    input[type="submit"]:hover {
+        transform: scale(1.03);
+    }
+
+    .message {
+        color: green;
+        margin-bottom: 10px;
+    }
+
+    /* TABLE */
+
+    .table-container {
+        margin-top: 40px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        overflow: hidden;
+    }
+
+    .table-title {
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        color: white;
+        padding: 12px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background: #f1f5ff;
+        padding: 12px;
+        font-size: 13px;
+        text-transform: uppercase;
+    }
+
+    td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid #eee;
+    }
+
+    tr:hover {
+        background: #f9fbff;
+        transform: scale(1.01);
+        transition: 0.2s;
+    }
+
+    .delete-btn {
+        padding: 5px 12px;
+        background: #ff4d4d;
+        color: white;
+        border-radius: 20px;
+        text-decoration: none;
+        font-size: 13px;
+        transition: 0.3s;
+    }
+
+    .delete-btn:hover {
+        background: #cc0000;
+    }
+</style>
+
+<div class="container">
+
+    <!-- FORM -->
+    <div class="form-container">
+        <div class="form-title">➕ Add New Branch</div>
+
+        {% if output %}
+            <p class="message">{{output}}</p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="branchName" placeholder="Enter Branch Name">
+            <input type="submit" value="Save Branch">
+        </form>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-container">
+        <div class="table-title">🏫 All Branches</div>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Branch Name</th>
+                <th>Action</th>
+            </tr>
+
+            {% for branch in branches %}
+            <tr>
+                <td>{{branch.id}}</td>
+                <td>{{branch.branchName}}</td>
+                <td>
+                    <a href="/deleteBranch/{{branch.id}}" class="delete-btn">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

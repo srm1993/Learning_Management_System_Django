@@ -1,0 +1,134 @@
+{% extends "teacherlayout/base.html" %}
+{% block 'content' %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #fff, #fff);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .upload-container {
+        width: 420px;
+        margin: 80px auto;
+    }
+
+    .card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+
+    .card h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    label {
+        font-weight: 600;
+        display: block;
+        margin-top: 10px;
+        color: #555;
+    }
+
+    input {
+        width: 95%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        outline: none;
+        transition: 0.3s;
+    }
+     select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    input:focus, select:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 5px rgba(102,126,234,0.5);
+    }
+
+    .file-input {
+        background: #f7f7f7;
+        padding: 8px;
+    }
+
+    button {
+        width: 100%;
+        margin-top: 20px;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: linear-gradient(135deg, #5a67d8, #6b46c1);
+        transform: scale(1.03);
+    }
+
+    .message {
+        text-align: center;
+        color: green;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+</style>
+
+<div class="upload-container">
+    <div class="card">
+        <h2>Upload Video</h2>
+
+        {% if output %}
+            <p class="message">{{output}}</p>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <label>Title</label>
+            <input type="text" name="title" placeholder="Enter video title" required>
+
+            <label>Branch</label>
+            <select name="branch" required>
+                <option hidden>Select Branch</option>
+                {% for b in branches %}
+                    <option value="{{b.id}}">{{b.branchName}}</option>
+                {% endfor %}
+            </select>
+
+            <label>Semester</label>
+            <select name="semester" required>
+                <option hidden>Select Semester</option>
+                {% for s in semesters %}
+                    <option value="{{s.id}}">{{s.semesterName}}</option>
+                {% endfor %}
+            </select>
+
+            <label>Upload Video</label>
+            <input type="file" name="video" class="file-input" required>
+
+            <button type="submit">Upload Video 🚀</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

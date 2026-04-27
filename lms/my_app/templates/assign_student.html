@@ -1,0 +1,129 @@
+{% extends 'teacherlayout/base.html' %}
+{% block 'content' %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #fff, #fff);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+        width: 420px;
+        margin: 60px auto;
+    }
+
+    .card {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        transition: 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #4f46e5;
+    }
+
+    label {
+        font-weight: 600;
+        display: block;
+        margin-top: 15px;
+        margin-bottom: 5px;
+        color: #374151;
+    }
+
+    select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+        outline: none;
+        transition: 0.2s;
+    }
+
+    select:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 2px rgba(99,102,241,0.2);
+    }
+
+    .btn {
+        width: 100%;
+        margin-top: 25px;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #6366f1, #4f46e5);
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: linear-gradient(135deg, #4f46e5, #4338ca);
+        transform: scale(1.03);
+    }
+
+    .message {
+        background: #d1fae5;
+        color: #065f46;
+        padding: 10px;
+        border-radius: 8px;
+        text-align: center;
+        margin-bottom: 15px;
+        font-weight: 500;
+    }
+</style>
+
+<div class="container">
+    <div class="card">
+
+        <h2>🎓 Assign Semester Branch</h2>
+
+        {% if output %}
+            <div class="message">{{output}}</div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Students</label>
+            <select name="id">
+                <option hidden>Select Student</option>
+                {% for s in students %}
+                    <option value="{{s.id}}">{{s.name}}</option>
+                {% endfor %}
+            </select>
+
+            <label>Branch</label>
+            <select name="branch">
+                <option hidden>Select Branch</option>
+                {% for b in branches %}
+                    <option value="{{b.id}}">{{b.branchName}}</option>
+                {% endfor %}
+            </select>
+
+            <label>Semester</label>
+            <select name="semester">
+                <option hidden>Select Semester</option>
+                {% for s in semesters %}
+                    <option value="{{s.id}}">{{s.semesterName}}</option>
+                {% endfor %}
+            </select>
+
+            <input type="submit" class="btn" value="Assign Student">
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
